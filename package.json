@@ -1,0 +1,22 @@
+{
+	"name": "helpdesk-fullstack-template",
+	"private": true,
+	"packageManager": "bun@1.4.2",
+	"workspaces": [
+		"api",
+		"web",
+		"mobile",
+		"packages/*"
+	],
+	"scripts": {
+		"dev:api": "bun run --filter @helpdesk-template/api dev",
+		"dev:web": "bun run --filter @helpdesk-template/web dev",
+		"dev:mobile": "bun run --filter @helpdesk-template/mobile start",
+		"check": "bun run --filter '*' lint && bun run --filter '*' typecheck",
+		"check:biome": "biome check .",
+		"format": "biome check --write ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.10"
+	}
+}
